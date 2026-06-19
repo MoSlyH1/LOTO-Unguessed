@@ -1,0 +1,35 @@
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: ${PGUSER:-loto}
+      POSTGRES_PASSWORD: ${PGPASSWORD:-loto}
+      POSTGRES_DB: ${PGDATABASE:-loto}
+    volumes:
+      - loto_pgdata:/var/lib/postgresql/data
+      - ./db/init.sql:/docker-entrypoint-initdb.d/init.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${PGUSER:-loto} -d ${PGDATABASE:-loto}"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+    restart: unless-stopped
+
+  app:
+    build: .
+    environment:
+      PGHOST: db
+      PGPORT: 5432
+      PGUSER: ${PGUSER:-loto}
+      PGPASSWORD: ${PGPASSWORD:-loto}
+      PGDATABASE: ${PGDATABASE:-loto}
+      PORT: 3000
+    ports:
+      - "3000:3000"
+    depends_on:
+      db:
+        condition: service_healthy
+    restart: unless-stopped
+
+volumes:
+  loto_pgdata:

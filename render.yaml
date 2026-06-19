@@ -1,0 +1,13 @@
+services:
+  - type: web
+    name: loto-not-guessed
+    runtime: docker
+    dockerfilePath: ./Dockerfile
+    plan: free
+    envVars:
+      - key: DATABASE_URL
+        sync: false          # set manually in the Render dashboard
+      - key: NODE_ENV
+        value: production
+      - key: PORT
+        value: "3000"

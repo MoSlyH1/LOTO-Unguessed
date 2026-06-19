@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>LOTO — not guessed</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="glow" aria-hidden="true"></div>
+
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-mark">LOTO</span>
+      <span class="brand-sub">not&nbsp;guessed</span>
+    </div>
+    <div class="topbar-right">
+      <span class="last-draw" id="lastDraw">—</span>
+      <button class="btn btn-update" id="updateBtn" type="button">
+        <span class="dot"></span> Update from LLDJ
+      </button>
+    </div>
+  </header>
+
+  <section class="hero">
+    <h1 class="hero-title">Win bigger,<br />not more often.</h1>
+    <p class="hero-lede">
+      Nothing improves your odds of winning the Lebanese LOTO — the draw is pure
+      chance. But most players pick crowded, predictable sets. Pick a set the
+      crowd avoids and, on the rare day you win, you share the prize with fewer
+      people.
+    </p>
+  </section>
+
+  <main class="grid-layout">
+    <!-- SIGNATURE: the playslip -->
+    <section class="panel slip" aria-labelledby="slipTitle">
+      <div class="panel-head">
+        <h2 class="panel-title" id="slipTitle">Your grid</h2>
+        <span class="counter"><b id="pickCount">0</b> / 6</span>
+      </div>
+
+      <div class="board" id="board" role="group" aria-label="Pick six numbers from 1 to 42"></div>
+
+      <div class="legend">
+        <span><i class="swatch swatch-cool"></i> rarely drawn</span>
+        <span><i class="swatch swatch-warm"></i> drawn often</span>
+        <span><i class="swatch swatch-pick"></i> your pick</span>
+      </div>
+
+      <div class="slip-actions">
+        <button class="btn btn-primary" id="checkBtn" type="button" disabled>Check this set</button>
+        <button class="btn btn-ghost" id="surpriseBtn" type="button">Surprise me</button>
+        <button class="btn btn-ghost" id="clearBtn" type="button">Clear</button>
+      </div>
+    </section>
+
+    <div class="stack">
+      <!-- Verdict -->
+      <section class="panel verdict" id="verdict" aria-live="polite">
+        <div class="verdict-empty" id="verdictEmpty">
+          <p>Tap six numbers, then <b>Check this set</b>. If your exact combination
+          has already come up in a past draw, you'll see it flagged here.</p>
+        </div>
+        <div class="verdict-body" id="verdictBody" hidden></div>
+      </section>
+
+      <!-- Generate -->
+      <section class="panel" aria-labelledby="genTitle">
+        <div class="panel-head">
+          <h2 class="panel-title" id="genTitle">Fresh sets</h2>
+          <button class="btn btn-sm" id="genBtn" type="button">Generate 5</button>
+        </div>
+        <p class="panel-note">Low-overlap sets that have never been drawn before. Tap one to load it into your grid.</p>
+        <ul class="set-list" id="setList"></ul>
+      </section>
+
+      <!-- Stats -->
+      <section class="panel" aria-labelledby="statTitle">
+        <h2 class="panel-title" id="statTitle">From the record</h2>
+        <p class="stat-total"><b id="totalDraws">0</b> draws stored</p>
+        <div class="stat-row"><span class="stat-label">Hot</span><div class="ball-strip" id="hotStrip"></div></div>
+        <div class="stat-row"><span class="stat-label">Cold</span><div class="ball-strip" id="coldStrip"></div></div>
+        <div class="stat-row"><span class="stat-label">Overdue</span><div class="ball-strip" id="overdueStrip"></div></div>
+        <p class="panel-note">Heat reflects past frequency only. It does not predict the next draw — every number stays equally likely.</p>
+
+        <div class="recent-draws">
+          <div class="panel-head panel-head-sm">
+            <h3 class="panel-subtitle">Recent draws</h3>
+            <button class="btn btn-sm" id="historyMoreBtn" type="button">Show more</button>
+          </div>
+          <ul class="set-list" id="historyList"></ul>
+          <p class="panel-note" id="historyNote" hidden>That's everything currently stored.</p>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <p>
+      <b>Straight talk:</b> LOTO draws are independent. Past results can't tell you
+      the future, and no tool here raises your chance of winning. This is about
+      avoiding a split pot, not beating the odds.
+    </p>
+    <p class="footer-play">
+      18+ only. <a href="https://www.lldj.com/en/responsible-gaming" target="_blank" rel="noopener">Play responsibly.</a>
+      Results sourced from La&nbsp;Libanaise&nbsp;des&nbsp;Jeux.
+    </p>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,17 @@
+{
+  "name": "loto-not-guessed",
+  "version": "1.0.0",
+  "description": "Lebanese LOTO combination tool — avoid crowded number sets so you split the prize with fewer people.",
+  "main": "server.js",
+  "type": "commonjs",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "express": "^4.19.2",
+    "pg": "^8.12.0"
+  }
+}
