@@ -7,7 +7,7 @@ const { Pool } = require('pg');
 const pool = process.env.DATABASE_URL
   ? new Pool({
       connectionString: process.env.DATABASE_URL,
-      ssl: { rejectUnauthorized: false }, // required for Neon / Render Postgres
+      ssl: { rejectUnauthorized: false },
       max: 10,
     })
   : new Pool({
@@ -34,8 +34,9 @@ async function waitForDb(retries = 60) {
 
 // Create schema if it doesn't exist yet.
 // On Docker Compose, init.sql handles this via docker-entrypoint.
-// On Render (no docker-entrypoint), we run it here instead.
+// On Render/Neon, we run it here. Neon requires explicit search_path.
 async function initSchema() {
+  await pool.query('SET search_path TO public');
   await pool.query(`
     CREATE TABLE IF NOT EXISTS draws (
       draw_no    INTEGER PRIMARY KEY,
@@ -49,11 +50,13 @@ async function initSchema() {
       additional SMALLINT             CHECK (additional BETWEEN 1 AND 42),
       source     TEXT        NOT NULL DEFAULT 'manual',
       created_at TIMESTAMPTZ NOT NULL DEFAULT now()
-    );
-    CREATE INDEX IF NOT EXISTS idx_draws_combo ON draws (n1, n2, n3, n4, n5, n6);
+    )
+  `);
+  await pool.query(`CREATE INDEX IF NOT EXISTS idx_draws_combo ON draws (n1, n2, n3, n4, n5, n6)`);
+  await pool.query(`
     INSERT INTO draws (draw_no, draw_date, n1, n2, n3, n4, n5, n6, additional, source)
     VALUES (2423, '2026-06-15', 2, 3, 7, 11, 16, 27, 8, 'seed')
-    ON CONFLICT (draw_no) DO NOTHING;
+    ON CONFLICT (draw_no) DO NOTHING
   `);
 }
 
